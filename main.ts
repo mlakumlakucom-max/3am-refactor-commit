@@ -10,6 +10,9 @@ if (line.length < 1 || line.length > 160) {
 if (!line.trim()) {
   throw new Error("entry must not be only white space");
 }
+if (line.includes("\n") || line.includes("\r") || line !== line.trim()) {
+  throw new Error("entry must be one line without surrounding whitespace");
+}
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "./out";
 mkdirSync(outputDir, { recursive: true });
